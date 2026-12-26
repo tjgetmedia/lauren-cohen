@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import About from './components/About.jsx';
-import AddStory from './components/AddStory.jsx';
+import Editor from './components/Editor.jsx';
 import Featured from './components/Featured.jsx';
 import Hero from './components/Hero.jsx';
 import Stories from './components/Stories.jsx';
@@ -19,7 +19,7 @@ function useHash() {
 }
 
 export default function App({ stories }) {
-  if (useHash() === '#add') return <AddStory stories={stories} />;
+  if (['#edit', '#add'].includes(useHash())) return <Editor published={stories} />;
 
   return (
     <>
